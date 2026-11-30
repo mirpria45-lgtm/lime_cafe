@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Лайм — кафе европейской кухни</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Lora:ital,wght@0,400;0,600;1,400&family=Pacifico&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fffbe8;--ink:#16301a;--dk:#16301a;--sand:#f0e2c3;--lime:#bfd73b;--red:#a3281e;--blue:#7aa0b5;--org:#c4733f;--plum:#7a1f6d;--grn:#4f9d49;--teal:#45d0c8;--line:#16301a40;--cream:#fffbe8;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10240f;--ink:#fffbe8;--sand:#1c3a22;--line:#fffbe84d}}
+:root[data-theme="dark"]{--bg:#10240f;--ink:#fffbe8;--sand:#1c3a22;--line:#fffbe84d}
+html{scroll-behavior:smooth;scroll-padding-top:80px}*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 18px/1.6 Lora,Georgia,serif;overflow-x:hidden}
+a{color:inherit}:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+h2,h3,.h{font-family:Oswald,Impact,sans-serif;text-transform:uppercase;font-weight:700;margin:0;line-height:.92}
+.h{font-size:clamp(46px,9vw,130px)}
+#bar{position:fixed;top:0;left:0;right:0;height:5px;background:var(--lime);transform:scaleX(0);transform-origin:0 50%;z-index:60}
+.pre{position:fixed;inset:0;background:var(--dk);z-index:90;display:grid;place-items:center;color:var(--lime);transition:transform .9s cubic-bezier(.77,0,.18,1)}
+.pre svg{width:90px;animation:spin 1.2s linear infinite}.ready .pre{transform:translateY(-101%)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.tick{background:var(--red);color:var(--cream);overflow:hidden;font:700 15px Oswald;letter-spacing:.12em;text-transform:uppercase;padding:8px 0}
+.tk{display:flex;width:max-content;animation:tk 32s linear infinite}.tk span{padding-right:60px;white-space:nowrap}
+@keyframes tk{to{transform:translateX(-50%)}}
+header{position:sticky;top:0;z-index:50;background:var(--dk);color:var(--cream);display:flex;align-items:center;justify-content:space-between;padding:12px 4vw;box-shadow:0 4px 0 #0006}
+.logo{font:700 30px Oswald;letter-spacing:.04em;text-decoration:none;display:flex;gap:10px;align-items:center;color:var(--lime)}
+.logo svg{width:34px;transition:transform .6s}.logo:hover svg{transform:rotate(180deg)}
+nav{display:flex;gap:16px;align-items:center;font:700 22px Oswald;text-transform:uppercase}
+nav a{text-decoration:none;position:relative}nav a::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:3px;background:var(--lime);transform:scaleX(0);transition:transform .3s}nav a:hover::after{transform:scaleX(1)}
+nav svg{width:20px;color:var(--lime)}
+.btn{display:inline-flex;gap:14px;align-items:center;background:var(--teal);color:var(--dk);font:700 20px Oswald;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;padding:13px 30px;border:0;cursor:pointer;box-shadow:5px 5px 0 var(--dk);transition:transform .2s,box-shadow .2s}
+.btn::before,.btn::after{content:"";width:24px;height:14px;background:currentColor;clip-path:polygon(0 60%,70% 0,55% 45%,100% 25%,30% 100%,45% 55%);transition:transform .35s}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:8px 8px 0 var(--dk)}.btn:hover::before{transform:translateX(-6px) scale(1.2)}.btn:hover::after{transform:translateX(6px) scale(1.2)}
+.btn:active{transform:translate(4px,4px);box-shadow:1px 1px 0 var(--dk)}
+.hero{position:relative;overflow:hidden;background:var(--lime);color:var(--dk);min-height:88vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:60px 4vw}
+.hero h1{margin:0;font:700 clamp(96px,26vw,400px)/.85 Oswald;display:flex;position:relative;z-index:2;color:var(--cream);-webkit-text-stroke:.035em var(--dk);paint-order:stroke fill;text-shadow:.04em .05em 0 var(--dk)}
+.hero h1 span{display:inline-block;transform:translateY(120%) rotate(8deg);opacity:0}
+.ready .hero h1 span{animation:rise .9s cubic-bezier(.2,1.3,.4,1) forwards}
+.ready .hero h1 span:nth-child(2){animation-delay:.12s}.ready .hero h1 span:nth-child(3){animation-delay:.24s}.ready .hero h1 span:nth-child(4){animation-delay:.36s}
+@keyframes rise{to{transform:none;opacity:1}}
+.hero p{font:400 clamp(26px,4vw,48px)/1.1 Pacifico,cursive;margin:34px 0 30px;transform:rotate(-3deg);position:relative;z-index:2;opacity:0}
+.ready .hero p,.ready .hero .btn{animation:fade 1s .8s forwards}.hero .btn{opacity:0;position:relative;z-index:2}
+@keyframes fade{to{opacity:1}}
+.fl{position:absolute;animation:spin 50s linear infinite;z-index:1}
+.card-row{padding:70px 0 20px}.card-row .h{padding:0 4vw 10px}
+.car{display:flex;gap:28px;overflow-x:auto;scroll-snap-type:x mandatory;padding:50px 4vw 40px;scrollbar-width:none}.car::-webkit-scrollbar{display:none}
+.card{flex:0 0 min(80vw,370px);scroll-snap-align:start;color:var(--cream);text-align:center;padding:34px 26px;min-height:540px;display:flex;flex-direction:column;align-items:center;transform:rotate(var(--r));transition:transform .45s cubic-bezier(.3,1.6,.5,1)}
+.card:hover{transform:rotate(0) translateY(-12px)}
+.card small{font:700 17px Oswald;letter-spacing:.06em;text-transform:uppercase}
+.card h3{font-size:50px;margin:8px 0 18px}
+.card svg{width:210px;margin:6px 0 20px;animation:bob 5s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-12px) rotate(6deg)}}
+.card p{margin:0 0 20px;font-size:17px}.card .price{margin-top:auto;font:700 34px Oswald;background:var(--cream);color:var(--dk);padding:4px 22px;transform:rotate(-2deg)}
+.arrows{display:flex;justify-content:center;gap:20px;align-items:center;padding:0 4vw}
+.arrows i{flex:1;height:4px;background:var(--sand);max-width:30vw}
+.ar{width:150px;height:70px;border:0;cursor:pointer;background:#e5604d;color:var(--dk);font:700 24px Oswald;text-transform:uppercase;clip-path:polygon(0 50%,28% 0,28% 28%,100% 28%,100% 72%,28% 72%,28% 100%);transition:transform .25s}
+.ar.nx{clip-path:polygon(100% 50%,72% 0,72% 28%,0 28%,0 72%,72% 72%,72% 100%);background:#e5604d}.ar.pv{background:#f1ab9f}
+.ar:hover{transform:scale(1.1)}
+.rough{margin:90px 2vw 0;background:var(--dk);color:var(--cream);text-align:center;padding:40px 4vw;clip-path:polygon(0 6%,2% 0,5% 5%,9% 0,14% 6%,20% 1%,27% 5%,35% 0,44% 6%,52% 1%,60% 5%,68% 0,77% 6%,85% 1%,92% 5%,97% 0,100% 5%,100% 95%,96% 100%,90% 94%,82% 100%,74% 95%,66% 100%,56% 94%,47% 100%,38% 95%,30% 100%,21% 94%,13% 100%,6% 95%,0 100%)}
+.rough .h{font-size:clamp(36px,6.4vw,90px);display:flex;gap:2vw;justify-content:center;align-items:center}.rough .h::before,.rough .h::after{content:"";width:.9em;height:.5em;background:#f5b21a;flex:none;clip-path:polygon(0 60%,70% 0,55% 45%,100% 25%,30% 100%,45% 55%);animation:zap 1.6s steps(2) infinite}
+@keyframes zap{50%{transform:scale(1.25) rotate(-8deg)}}
+.cats{display:grid;grid-template-columns:repeat(4,1fr);gap:26px;padding:50px 4vw 20px}
+.cat{background:var(--dk);color:var(--cream);padding:28px;text-align:left;border:0;cursor:pointer;font:inherit;transform:rotate(var(--r));box-shadow:0 10px 0 #0004;transition:transform .4s cubic-bezier(.3,1.6,.5,1)}
+.cat:hover{transform:rotate(0) scale(1.04)}.cat b{display:block;font:700 76px/1 Oswald;color:var(--lime)}.cat span{font:700 30px Oswald;text-transform:uppercase}.cat em{display:block;font-size:15px;margin-top:8px;color:#fffbe8aa}
+section.menu{padding:90px 4vw 70px}
+.tabs{display:flex;gap:10px;flex-wrap:wrap;margin:36px 0 40px}
+.tabs button{font:700 20px Oswald;text-transform:uppercase;letter-spacing:.04em;padding:9px 22px;border:3px solid var(--ink);background:none;color:var(--ink);cursor:pointer;transition:transform .25s,background .25s}
+.tabs button:hover{transform:rotate(-3deg) scale(1.06)}.tabs button[aria-selected=true]{background:var(--red);border-color:var(--red);color:var(--cream)}
+.list{columns:2 420px;column-gap:5vw;list-style:none;margin:0;padding:0}
+.list li{break-inside:avoid;padding:15px 0;border-bottom:2px dashed var(--line);animation:pop .55s cubic-bezier(.2,1.3,.4,1) both}
+@keyframes pop{from{opacity:0;transform:translateY(24px) rotate(-1.5deg)}}
+.row{display:flex;align-items:baseline;gap:10px;font:700 23px/1.15 Oswald;text-transform:uppercase}
+.row i{flex:1;border-bottom:3px dotted var(--line);transform:translateY(-5px)}.row b{color:var(--red);font:700 25px Oswald;white-space:nowrap}
+.list small{display:block;font:italic 15.5px/1.4 Lora;opacity:.75;margin-top:3px}
+.note{opacity:.7;font-size:14px;margin-top:24px}
+.sets{display:grid;grid-template-columns:1fr 1fr;gap:3vw;padding:0 4vw 90px}
+.set{padding:44px;color:var(--cream);position:relative;overflow:hidden;transition:transform .4s}.set:hover{transform:translateY(-10px) rotate(-.8deg)}
+.set .n{font:700 clamp(64px,10vw,150px)/.9 Oswald}.set .n::after{content:" сом";font-size:.35em}
+.set h3{font-size:clamp(28px,3.6vw,48px);margin:12px 0 4px}.set svg{position:absolute;right:-40px;bottom:-40px;width:200px;opacity:.3;animation:spin 30s linear infinite}
+.visit{background:var(--sand);padding:90px 4vw;display:grid;grid-template-columns:1fr 1fr;gap:5vw;align-items:center}
+.badge{background:var(--red);color:var(--cream);padding:40px 80px 40px 40px;transform:rotate(-4deg);clip-path:polygon(0 0,80% 0,80% 28%,100% 50%,80% 72%,80% 100%,0 100%);transition:transform .5s}.badge:hover{transform:rotate(0) scale(1.04)}
+.badge span{font:400 clamp(30px,4.4vw,60px)/1.1 Pacifico}.badge b{display:block;font:700 clamp(30px,5vw,70px)/1 Oswald;letter-spacing:.14em;text-transform:uppercase;margin-top:10px}
+.visit h2{font-size:clamp(40px,6vw,88px);margin-bottom:26px}.visit p{margin:0 0 14px;font-size:21px}.visit p b{font:700 17px Oswald;text-transform:uppercase;letter-spacing:.08em;color:var(--red);display:block}
+footer{background:var(--dk);color:var(--cream);padding:70px 4vw 30px;text-align:center;overflow:hidden}
+footer .big{font:700 clamp(100px,30vw,460px)/.8 Oswald;text-transform:uppercase;color:var(--cream);letter-spacing:-.01em}
+footer .tag{font:700 clamp(16px,2.4vw,26px) Oswald;letter-spacing:.4em;color:var(--teal);text-transform:uppercase;margin:24px 0}
+footer .links{display:flex;gap:26px;justify-content:center;flex-wrap:wrap;font:700 22px Oswald;text-transform:uppercase;margin:34px 0}
+footer .links a{text-decoration:none;transition:color .2s,transform .2s;display:inline-block}footer .links a:hover{color:var(--lime);transform:translateY(-4px) rotate(-3deg)}
+footer small{opacity:.6;font-size:14px}
+.js .rv{opacity:0;transform:translateY(60px) scale(.96);transition:opacity .9s,transform .9s cubic-bezier(.2,.8,.2,1)}.js .rv.in{opacity:1;transform:none}
+@media(max-width:900px){nav a,nav svg{display:none}.cats{grid-template-columns:1fr 1fr}.sets,.visit{grid-template-columns:1fr}.ar{width:110px;height:56px}}
+@media(max-width:520px){.cats{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.hero h1 span,.hero p,.hero .btn{opacity:1!important;transform:none!important}.js .rv{opacity:1;transform:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<script>document.documentElement.classList.add('js')</script>
+<div id="bar"></div>
+<svg width="0" height="0" style="position:absolute"><defs><g id="lime"><circle cx="50" cy="50" r="44"/><circle cx="50" cy="50" r="8" fill="currentColor"/><path d="M50 8v34M50 58v34M8 50h34M58 50h34M20 20l24 24M56 56l24 24M80 20L56 44M44 56L20 80" stroke-linecap="round"/></g></defs></svg>
+<div class="pre" aria-hidden="true"><svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="6"><use href="#lime"/></svg></div>
+
+<div class="tick" aria-hidden="true"><div class="tk"><span>Открой вкус в зелёных тонах &nbsp;★&nbsp; Завтраки, супы, пасты, пицца, роллы &nbsp;★&nbsp; Сет «Лайм PRO MAX» — 64 штуки &nbsp;★&nbsp;</span><span>Открой вкус в зелёных тонах &nbsp;★&nbsp; Завтраки, супы, пасты, пицца, роллы &nbsp;★&nbsp; Сет «Лайм PRO MAX» — 64 штуки &nbsp;★&nbsp;</span></div></div>
+<header>
+<a class="logo" href="#top"><svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="7"><use href="#lime"/></svg>ЛАЙМ</a>
+<nav><a href="#today">Хиты</a><svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="9"><use href="#lime"/></svg><a href="#menu">Меню</a><svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="9"><use href="#lime"/></svg><a href="#sets">Сеты</a><svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="9"><use href="#lime"/></svg><a href="#visit">Как найти</a></nav>
+<a class="btn" href="#menu" style="box-shadow:4px 4px 0 #0007;padding:9px 22px">Меню</a>
+</header>
+
+<section class="hero" id="top">
+<svg class="fl" style="left:-6%;top:-8%;width:34vw;color:var(--grn)" data-s=".12" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="4"><use href="#lime"/></svg>
+<svg class="fl" style="right:-8%;bottom:-12%;width:42vw;color:var(--dk);animation-direction:reverse" data-s="-.1" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="3"><use href="#lime"/></svg>
+<svg class="fl" style="right:8%;top:8%;width:12vw;color:var(--red)" data-s=".22" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="7"><use href="#lime"/></svg>
+<h1 aria-label="Лайм"><span>Л</span><span>А</span><span>Й</span><span>М</span></h1>
+<p>Открой вкус в зелёных тонах</p>
+<a class="btn" href="#menu">Смотреть меню</a>
+</section>
+
+<section class="card-row" id="today">
+<div class="h rv">Хиты кухни</div>
+<div class="car rv" id="car">
+<div class="card" style="--r:-2deg;background:var(--red)"><small>Завтраки</small><h3>Баварский завтрак</h3><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#fffbe8"/><circle cx="50" cy="50" r="30" fill="#f5b21a"/><circle cx="50" cy="50" r="13" fill="#fff"/><use href="#lime" x="58" y="58" width="40" height="40" fill="none" stroke="#4f9d49" stroke-width="7"/></svg><p>Сосиски на гриле, яйцо, микс салат, чёрный хлеб, творожный сыр.</p><div class="price">250 сом</div></div>
+<div class="card" style="--r:1.5deg;background:var(--blue)"><small>Супы</small><h3>Том ям фирменный</h3><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#16301a"/><circle cx="50" cy="50" r="38" fill="#d9702f"/><circle cx="35" cy="42" r="7" fill="#fffbe8"/><circle cx="62" cy="55" r="9" fill="#f5b21a"/><circle cx="48" cy="66" r="5" fill="#4f9d49"/></svg><p>Шампиньоны, форель, черри, сливки, рис, чили, лайм, кинза.</p><div class="price">350 сом</div></div>
+<div class="card" style="--r:-1.5deg;background:var(--org)"><small>Пицца</small><h3>Четыре сыра</h3><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#e8b45a"/><circle cx="50" cy="50" r="36" fill="#f5d77a"/><path d="M50 14v72M14 50h72" stroke="#c4733f" stroke-width="3"/><circle cx="34" cy="34" r="6" fill="#fffbe8"/><circle cx="66" cy="66" r="6" fill="#fffbe8"/><circle cx="66" cy="34" r="6" fill="#a3281e"/></svg><p>Сливочный соус, моцарелла, чеддер, пармезан.</p><div class="price">500 сом</div></div>
+<div class="card" style="--r:2deg;background:var(--plum)"><small>Роллы</small><h3>Сет Лайм PRO MAX</h3><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#fffbe8"/><circle cx="35" cy="38" r="15" fill="#16301a"/><circle cx="35" cy="38" r="9" fill="#fffbe8"/><circle cx="65" cy="40" r="15" fill="#16301a"/><circle cx="65" cy="40" r="9" fill="#f08a6a"/><circle cx="50" cy="68" r="15" fill="#16301a"/><circle cx="50" cy="68" r="9" fill="#bfd73b"/></svg><p>64 штуки роллов на большую компанию.</p><div class="price">2 200 сом</div></div>
+<div class="card" style="--r:-2deg;background:var(--grn)"><small>Десерты</small><h3>Фисташка-малина</h3><svg viewBox="0 0 100 100"><path d="M8 78L50 14l42 64z" fill="#bfd73b"/><path d="M8 78h84v10H8z" fill="#fffbe8"/><path d="M30 50h40" stroke="#a3281e" stroke-width="6"/><circle cx="50" cy="30" r="5" fill="#a3281e"/></svg><p>Нежный десерт с фисташкой и малиной.</p><div class="price">180 сом</div></div>
+</div>
+<div class="arrows"><button class="ar pv" id="pv" aria-label="Назад">Назад</button><i></i><button class="ar nx" id="nx" aria-label="Вперёд">Дальше</button></div>
+</section>
+
+<div class="rough rv"><div class="h">Что вкусного в Лайме?</div></div>
+<div class="cats">
+<button class="cat rv" style="--r:-2deg" data-k="Завтраки"><b data-c="0">0</b><span>Завтраки</span><em>Драники, сырники, омлет, каши</em></button>
+<button class="cat rv" style="--r:1.5deg" data-k="Пицца"><b data-c="0">0</b><span>Пицца</span><em>От маргариты до острой</em></button>
+<button class="cat rv" style="--r:-1deg" data-k="Роллы"><b data-c="0">0</b><span>Роллы</span><em>И два больших сета</em></button>
+<button class="cat rv" style="--r:2deg" data-k="Десерты"><b data-c="0">0</b><span>Десерты</span><em>Чизкейки, фондан, медовик</em></button>
+</div>
+
+<section class="menu" id="menu">
+<div class="h rv">Меню</div>
+<div class="tabs" role="tablist" id="tabs"></div>
+<ul class="list" id="list"></ul>
+<p class="note" id="note"></p>
+</section>
+
+<section id="sets">
+<div class="h rv" style="padding:0 4vw 40px">Сеты</div>
+<div class="sets">
+<div class="set rv" style="background:var(--grn)"><svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="4"><use href="#lime"/></svg><div class="n" data-c="1200">0</div><h3>Сет «Лайм PRO»</h3><p>32 штуки роллов</p></div>
+<div class="set rv" style="background:var(--red)"><svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="4"><use href="#lime"/></svg><div class="n" data-c="2200">0</div><h3>Сет «Лайм PRO MAX»</h3><p>64 штуки роллов</p></div>
+</div>
+</section>
+
+<section class="visit" id="visit">
+<div class="badge rv"><span>Вкусно подано здесь</span><b>Лайм</b></div>
+<div class="rv"><h2>Как найти</h2>
+<p><b>Адрес</b>[вставить адрес кафе]</p><p><b>Часы работы</b>[вставить часы]</p><p><b>Телефон</b>[вставить номер]</p>
+<a class="btn" href="https://www.instagram.com/lime_cafe_kk">Instagram</a></div>
+</section>
+
+<footer>
+<div class="big">Лайм</div>
+<div class="tag">Открой вкус в зелёных тонах</div>
+<div class="links"><a href="#today">Хиты</a><a href="#menu">Меню</a><a href="#sets">Сеты</a><a href="#visit">Как найти</a><a href="https://www.instagram.com/lime_cafe_kk">@lime_cafe_kk</a></div>
+<small>© Лайм, кафе европейской кухни</small>
+</footer>
+
+<script>
+var M={
+"Завтраки":[["Картофельные драники",200,"Картофель, сливки, яйцо, сыр моцарелла, сальса, сметана"],["Баварский завтрак",250,"Сосиски на гриле, яйцо, микс салат, чёрный хлеб, творожный сыр"],["Каша рисовая",150,"Молоко, сливочное масло, свежие ягоды"],["Каша манная",120,"Молоко, сливочное масло, свежие ягоды"],["Сырники",220,"Творог, фирменный соус, свежие ягоды, мята"],["Блинчики",150,"Свежие ягоды, сметана"],["Омлет с овощами",220,"Микс салат, томаты, яйцо, сыр чедар"],["Лаваш с сыром и зеленью",380,"Сыр моцарелла, микс зелени, яйцо"]],
+"Супы":[["Рыбный суп",270,"Томатный соус, орегано, моцарелла"],["Солянка",250,"Три вида колбасы, нут, морковь, картофель, говядина"],["Том ям фирменный",350,"Шампиньоны, минтай, форель, черри, сливки, лайм, кинза"],["Борщ",220,"Свёкла, капуста, говядина, сметана, чёрный хлеб"],["Крем-суп чечевичный",250,"Веганский, с гренками и лимоном"],["Мясо по-казахски",220,"Говяжий бульон, лапша, зелёный лук"],["Маш кочо",250,""],["Сырный крем-суп",280,""],["Рамен классический с курицей",250,""],["Рамен классический с говядиной",280,""],["Рамен сливочный с курицей",300,""],["Рамен сливочный с говядиной",320,""]],
+"Вторые блюда":[["Удон куриный",300,"Домашняя лапша, куриная грудка, брокколи, базилик, соус терияки"],["Удон говяжий",350,"Домашняя лапша, говядина, брокколи, устричный соус"],["Куурдак",480,""],["Жаровня",480,""],["Курица в кисло-сладком соусе",370,"Куриная грудка, брокколи, болгарский перец, крахмал"],["Куриные котлеты",250,"Две котлеты, картофельное пюре, яйцо, помидоры"],["Куриное филе с гарниром",380,"Сыр чеддер, микс салат, пиченый картофель, огурцы"],["Бефстроганов с картофельным пюре",450,"Говядина, пюре, шампиньоны"]],
+"Пасты":[["Паста с курицей",360,"Куриная грудка, сливки, шампиньоны, пармезан, фетучини"],["Паста с фрикадельками",320,"Фетучини, сливки, куриные фрикадельки, пармезан"],["Фетучини с форелью",380,"Форель, брокколи, сливки, пармезан"],["Паста болоньезе",330,"Спагетти, основа болоньезе, пармезан"]],
+"Пицца":[["Маргарита",400,"Томатный соус, моцарелла, орегано"],["Грибы и ветчина",480,"Ветчина из индейки, шампиньоны, моцарелла"],["Хачапури",300,"Моцарелла, сыр сулугуни, зелень"],["Четыре сыра",500,"Сливочный соус, моцарелла, чеддер, пармезан"],["Пепперони",450,"Сыр, колбаса пепперони"],["Цезарь",500,"Сливочный соус, айсберг, цезарь-соус, пармезан, томаты"],["Ассорти",500,"Томаты, моцарелла, пепперони, курица, чеддер"],["Острая",500,"Фарш, полугорький перец, сальса"],["Детская",400,"Моцарелла, фри, сосиски, зелень"]],
+"Фастфуд":[["Бургер говяжий",250,""],["Бургер куриный",230,""],["Бургер говяжий с фри",300,""],["Бургер куриный с фри",300,""],["Крылья хрустящие, 5 шт",250,""],["Крылья по-азиатски, 5 шт",280,""],["Шаурма классическая",200,""],["Шаурма сырная",220,""],["Наггетсы",160,""],["Фри",120,""],["Картофель по-деревенски",150,""]],
+"Роллы":[["Филадельфия",350,""],["Филадельфия запечённая",350,""],["Филадельфия темпура",380,""],["Калифорния",300,""],["Калифорния запечённая",320,""],["Калифорния темпура",320,""],["Ролл с огурцом",150,""],["Ролл с авокадо",180,""],["Запечённая нежная курица",320,""],["Ролл чикен чиз",350,""],["Ролл цезарь",280,""],["Ролл по-азиатски",250,""],["Горячий цезарь",280,""],["Острый куриный запечённый",300,""]],
+"Десерты":[["Чизкейк Сникерс",200,""],["Шоколадный чизкейк",200,""],["Классический чизкейк",150,""],["Сан-Себастьян",230,""],["Шоколадный фондан",200,""],["Чизкейк Баунти",200,""],["Красный бархат",180,""],["Фисташка-малина",180,""],["Манго-маракуйя",180,""],["Медовик",150,""]],
+"Напитки":[["Бабл-ти",200,"Манго-маракуйя, орео, сникерс, банан, малина-клубника и другие"],["Смузи",180,"Ягодный, тропический, канан-киви, фруктовый"],["Лимонады","","Клубника, манго, ананас, киви, лайм, вишня, апельсин"],["Коктейли","","Банан, клубника, шоколад"]]
+};
+var NOTES={"Напитки":"Цены на лимонады и коктейли нужно уточнить в кафе.","Пицца":"Цена на «Лаваш & сэр лаваш» уточняется."};
+var tabs=document.getElementById('tabs'),list=document.getElementById('list'),note=document.getElementById('note');
+function show(k){
+ Array.prototype.forEach.call(tabs.children,function(b){b.setAttribute('aria-selected',b.textContent===k)});
+ list.innerHTML='';
+ M[k].forEach(function(d){
+  var li=document.createElement('li'),r=document.createElement('div');r.className='row';
+  var n=document.createElement('span');n.textContent=d[0];r.appendChild(n);
+  if(d[1]){var i=document.createElement('i'),p=document.createElement('b');p.textContent=d[1]+' сом';r.appendChild(i);r.appendChild(p)}
+  li.appendChild(r);
+  if(d[2]){var s=document.createElement('small');s.textContent=d[2];li.appendChild(s)}
+  li.style.animationDelay=(list.children.length*45)+'ms';list.appendChild(li)});
+ note.textContent=NOTES[k]||'';
+}
+Object.keys(M).forEach(function(k){var b=document.createElement('button');b.textContent=k;b.setAttribute('role','tab');b.onclick=function(){show(k)};tabs.appendChild(b)});
+show('Завтраки');
+</script>
+<script>
+function ready(){document.body.classList.add('ready')}
+addEventListener('load',function(){setTimeout(ready,350)});setTimeout(ready,2500);
+function cnt(el){var to=+el.dataset.c,t0=null;function f(t){t0=t0||t;var p=Math.min((t-t0)/1500,1);el.textContent=Math.round(to*(1-Math.pow(1-p,3))).toLocaleString('ru-RU');if(p<1)requestAnimationFrame(f)}requestAnimationFrame(f)}
+document.querySelectorAll('[data-k]').forEach(function(c){c.querySelector('b').dataset.c=M[c.dataset.k].length;c.onclick=function(){show(c.dataset.k);document.getElementById('menu').scrollIntoView({behavior:'smooth'})}});
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;var t=e.target;t.classList.add('in');t.querySelectorAll('[data-c]').forEach(cnt);io.unobserve(t)})},{threshold:.2});
+document.querySelectorAll('.rv').forEach(function(x){io.observe(x)});
+var sl=document.querySelectorAll('[data-s]'),bar=document.getElementById('bar'),tk=0,car=document.getElementById('car');
+function sc(){var y=scrollY;bar.style.transform='scaleX('+Math.min(1,y/(document.body.scrollHeight-innerHeight))+')';sl.forEach(function(e){e.style.translate='0 '+(y*e.dataset.s)+'px'})}
+addEventListener('scroll',function(){if(!tk){tk=1;requestAnimationFrame(function(){sc();tk=0})}},{passive:true});
+document.getElementById('nx').onclick=function(){car.scrollBy({left:400,behavior:'smooth'})};
+document.getElementById('pv').onclick=function(){car.scrollBy({left:-400,behavior:'smooth'})};
+</script>
+</body>
+</html>
